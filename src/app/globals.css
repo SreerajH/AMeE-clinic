@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --clinic-green: #2e7d4f;
+  --clinic-green-d: #1f5e3a;
+  --deep-green: #1b4d32;
+  --butter: #fbf6ec;
+  --butter-d: #f2e9d3;
+  --apricot: #e8915b;
+  --apricot-d: #d17640;
+  --soft: #e6efe7;
+  --ink: #2a2a26;
+  --line: #e2d9c5;
+  --muted: #6e7368;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  background: var(--butter);
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--clinic-green);
+  color: #fff;
+}
+
+:where(a, button, select, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--clinic-green);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-content px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply text-eyebrow font-semibold uppercase text-clinic;
+  }
+  .h-display {
+    @apply font-display tracking-tight;
+  }
+  .btn-apricot {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-apricot px-6 py-3.5
+      font-body text-[0.96rem] font-semibold tracking-tight text-white
+      shadow-[0_14px_30px_-12px_rgba(232,145,91,0.55)]
+      transition-all duration-300 hover:bg-apricot-d hover:-translate-y-0.5;
+  }
+  .btn-green {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-clinic px-6 py-3.5
+      font-body text-[0.96rem] font-semibold tracking-tight text-white
+      shadow-[0_14px_30px_-12px_rgba(46,125,79,0.55)]
+      transition-all duration-300 hover:bg-clinic-d hover:-translate-y-0.5;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-clinic/35
+      bg-white/60 px-6 py-3.5 font-body text-[0.96rem] font-semibold tracking-tight text-deep
+      transition-all duration-300 hover:border-clinic hover:bg-white;
+  }
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/40
+      px-6 py-3.5 font-body text-[0.96rem] font-semibold tracking-tight text-white
+      transition-all duration-300 hover:border-white hover:bg-white/10;
+  }
+  .hair {
+    @apply border-t border-line;
+  }
+  .card {
+    @apply rounded-card bg-white shadow-soft ring-1 ring-line;
+  }
+}
+
+/* Apricot "evening" dot ping */
+.evening-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: var(--apricot);
+  flex-shrink: 0;
+}
+.evening-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  background: var(--apricot);
+  opacity: 0.5;
+  animation: breathe 2.6s ease-in-out infinite;
+}
+
+/* Stroke line-draw helper for SVG illustration on scroll */
+.draw-path {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  transition: stroke-dashoffset 1.6s ease-out;
+}
+.draw-path.in {
+  stroke-dashoffset: 0;
+}
+
+/* Clock hand sweep one-shot */
+@keyframes sweep-min {
+  0% {
+    transform: rotate(-120deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes sweep-hour {
+  0% {
+    transform: rotate(-200deg);
+  }
+  100% {
+    transform: rotate(-90deg);
+  }
+}
+.hand-min {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sweep-min 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s 1 both;
+}
+.hand-hour {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sweep-hour 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s 1 both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .evening-dot::after,
+  .animate-breathe,
+  .hand-min,
+  .hand-hour {
+    animation: none !important;
+  }
+  .draw-path {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+}
